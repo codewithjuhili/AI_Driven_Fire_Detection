@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - AI Fire Detection</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Animated gradient background using the project's blue palette */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1d3557 0%, #457b9d 50%, #a8dadc 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glassmorphism login card */
+    .login-card {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Image side */
+    .login-image {
+      flex: 1 1 320px;
+      min-height: 320px;
+      background: url('{{ url_for("static", filename="admin.jpg") }}') no-repeat center center/cover;
+      position: relative;
+    }
+
+    .login-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(29, 53, 87, 0.55), rgba(69, 123, 157, 0.35));
+    }
+
+    .login-image-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      color: #fff;
+      z-index: 1;
+      font-size: 1rem;
+      font-weight: bold;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    /* Form side */
+    .login-form-wrap {
+      flex: 1 1 320px;
+      padding: 45px 40px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-form-wrap h1 {
+      margin: 0 0 6px 0;
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    .login-form-wrap p.subtitle {
+      margin: 0 0 30px 0;
+      color: #d4e4f1;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #e0ecf5;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .input-group input:focus {
+      border-color: #a8dadc;
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 0 3px rgba(168, 218, 220, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #1d3557;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: background 0.3s ease, transform 0.15s ease;
+    }
+
+    .login-btn:hover {
+      background: #457b9d;
+      transform: translateY(-2px);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Error message with smooth animation */
+    .error-message {
+      background: rgba(231, 76, 60, 0.25);
+      border: 1px solid rgba(231, 76, 60, 0.6);
+      color: #ffe3e0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #a8dadc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      .login-image {
+        min-height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="login-image">
+      <div class="login-image-label">🔥 AI Fire Detection &mdash; Admin Access</div>
+    </div>
+
+    <div class="login-form-wrap">
+      <h1>Admin Login</h1>
+      <p class="subtitle">Sign in to view detection history &amp; system logs</p>
+
+      {% if error %}
+        <div class="error-message">⚠ {{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('admin_login') }}">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter admin username" required autofocus>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+
+      <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+
+</body>
+</html>

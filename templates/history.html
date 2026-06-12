@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detection History</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #333;
+    }
+
+    header {
+      background-color: #1d3557;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 30px auto 0;
+      padding: 0 10px;
+    }
+
+    .topbar .welcome {
+      color: #1d3557;
+      font-size: 0.95rem;
+    }
+
+    .logout-btn {
+      padding: 8px 18px;
+      background: #e63946;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.3s ease, transform 0.15s ease;
+    }
+
+    .logout-btn:hover {
+      background: #c0303c;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 20px auto 40px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #1d3557;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    th, td {
+      padding: 14px;
+      border: 1px solid #e1e8f0;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1d3557;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f0f5fa;
+    }
+
+    tr:nth-child(odd) td {
+      background-color: #ffffff;
+    }
+
+    tbody tr {
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    tbody tr:hover td {
+      background-color: #d6eaf8;
+      transform: scale(1.005);
+    }
+
+    .intensity-high   { color: #e63946; font-weight: bold; }
+    .intensity-medium { color: #f4a261; font-weight: bold; }
+    .intensity-low    { color: #457b9d; font-weight: bold; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #ffe5e5;
+      color: #e63946;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .no-records {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6b7d93;
+      font-size: 1.1rem;
+    }
+
+    a.back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #457b9d;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    a.back-btn:hover {
+      background: #1d3557;
+    }
+  </style>
+</head>
+<body>
+
+  <header>📜 Detection History</header>
+
+  <div class="topbar">
+    <div class="welcome">👤 Logged in as <strong>{{ admin_username }}</strong></div>
+    <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+  </div>
+
+  <div class="container">
+    <h1>Logs of Fire &amp; Smoke Detection</h1>
+
+    {% if logs %}
+    <table>
+      <thead>
+        <tr>
+          <th>S.No.</th>
+          <th>Date &amp; Time</th>
+          <th>Fire Intensity</th>
+          <th>Detection Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ log["detected_at"] }}</td>
+          <td class="intensity-{{ log['intensity']|lower }}">{{ log["intensity"] }}</td>
+          <td><span class="status-badge">🔥 {{ log["status"] }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="no-records">No fire detection records available.</div>
+    {% endif %}
+
+    <a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+
+</body>
+</html>
